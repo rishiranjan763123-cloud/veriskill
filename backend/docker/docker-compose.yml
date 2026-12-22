@@ -1,0 +1,42 @@
+x-api-env: &api-env
+  APP_ENV: development
+  DATABASE_URL: postgresql+psycopg2://veriskill_app:veriskill_app@db:5432/veriskill
+  MIGRATION_DATABASE_URL: postgresql+psycopg2://veriskill:veriskill@db:5432/veriskill
+  REDIS_URL: redis://redis:6379/0
+  SECRET_KEY: dev-secret-change-me
+  CORS_ORIGINS: http://localhost:3000
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: veriskill
+      POSTGRES_PASSWORD: veriskill
+      POSTGRES_DB: veriskill
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veriskill"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  api:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment: *api-env
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  worker:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    command: celery -A app.workers.celery_app worker -l info
+    environment: *api-env
+    depends_on: [api, redis]
+  beat:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    command: celery -A app.workers.celery_app beat -l info
+    environment: *api-env
+    depends_on: [redis]
+volumes:
+  pgdata:

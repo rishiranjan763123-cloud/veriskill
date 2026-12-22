@@ -1,0 +1,4 @@
+email,full_name,roll_no,branch,program,batch,cgpa,backlogs,gender,category,phone
+new.student1@meridian.edu,Ira Kapoor,CSE2026-901,CSE,B.Tech,2026,7.9,0,Female,General,9000000001
+new.student2@meridian.edu,Vikram Rao,IT2026-902,IT,B.Tech,2026,6.8,1,Male,OBC,9000000002
+bad-email,Broken Row,CSE2026-903,CSE,B.Tech,2026,7.0,0,Male,General,

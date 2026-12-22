@@ -1,0 +1,4 @@
+[
+  {"type": "technical", "topic": "SQL joins", "prompt": "Which join keeps all rows from the left table?", "options": ["INNER", "LEFT", "CROSS"], "answer": "LEFT", "marks": 2},
+  {"type": "aptitude", "topic": "Quantitative aptitude", "prompt": "What is 10% of 250?", "options": ["20", "25", "30"], "answer": "25", "marks": 1}
+]
